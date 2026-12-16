@@ -2398,6 +2398,73 @@ html.expired #intro,html.expired .hero,html.expired #cancion,html.expired #cuent
 .plat-user img{width:44px;height:44px;border-radius:50%}
 </style>
 
+<style id="iconos-con-movimiento">
+/* ===== Marca que desaparece y vuelve a aparecer ===== */
+@keyframes marcaApareceDesaparece{
+  0%,30%{opacity:1}
+  45%,58%{opacity:0}
+  74%,100%{opacity:1}
+}
+@keyframes marcaBarra{
+  0%,30%{opacity:1;transform:translateX(-50%) scale(1);filter:drop-shadow(0 0 0 rgba(212,175,55,0))}
+  45%,58%{opacity:0;transform:translateX(-50%) scale(.92);filter:drop-shadow(0 0 14px rgba(212,175,55,.0))}
+  74%{opacity:1;transform:translateX(-50%) scale(1.04);filter:drop-shadow(0 0 16px rgba(212,175,55,.75))}
+  100%{opacity:1;transform:translateX(-50%) scale(1);filter:drop-shadow(0 0 0 rgba(212,175,55,0))}
+}
+@keyframes logoAparece{
+  0%,30%{opacity:1;transform:scale(1);filter:drop-shadow(0 12px 28px rgba(194,24,71,.55))}
+  45%,58%{opacity:0;transform:scale(.9);filter:drop-shadow(0 0 0 rgba(212,175,55,0))}
+  74%{opacity:1;transform:scale(1.05);filter:drop-shadow(0 0 26px rgba(212,175,55,.85))}
+  100%{opacity:1;transform:scale(1);filter:drop-shadow(0 12px 28px rgba(194,24,71,.55))}
+}
+#brandBar{animation:marcaBarra 5s ease-in-out infinite;pointer-events:none;will-change:opacity,transform}
+.ph-logo{animation:logoAparece 5s ease-in-out infinite;pointer-events:none;will-change:opacity,transform}
+.ph-hero .ph-tag{animation:marcaApareceDesaparece 5s ease-in-out infinite;pointer-events:none}
+.plat-head svg{animation:logoAparece 5s ease-in-out infinite;pointer-events:none}
+.plat-head h2{animation:marcaApareceDesaparece 5s ease-in-out infinite}
+.ph-footer b{animation:marcaApareceDesaparece 5s ease-in-out infinite;display:inline-block}
+
+/* ===== Iconos con movimiento suave ===== */
+@keyframes campanaBalanceo{
+  0%,100%{transform:rotate(0deg)}
+  8%{transform:rotate(14deg)}
+  16%{transform:rotate(-12deg)}
+  24%{transform:rotate(8deg)}
+  32%{transform:rotate(-5deg)}
+  40%,100%{transform:rotate(0deg)}
+}
+#bellBtn{animation:campanaBalanceo 3.2s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes insigniaLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+#bellBadge{animation:insigniaLatido 1.6s ease-in-out infinite}
+@keyframes menuBalanceo{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-6deg) scale(1.06)}}
+#menuBtn .lines{animation:menuBalanceo 2.6s ease-in-out infinite;transform-origin:center}
+@keyframes iconoFlota{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.08)}}
+@keyframes iconoLate{0%,100%{transform:scale(1)}30%{transform:scale(1.14)}45%{transform:scale(1.02)}60%{transform:scale(1.1)}}
+@keyframes iconoGiraSuave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-3px)}}
+.ph-item .ph-ico{display:inline-block;animation:iconoFlota 2.8s ease-in-out infinite;will-change:transform}
+.ph-grid .ph-item:nth-child(2) .ph-ico{animation-name:iconoLate;animation-duration:2.2s;animation-delay:.25s}
+.ph-grid .ph-item:nth-child(3) .ph-ico{animation-name:iconoGiraSuave;animation-duration:3.1s;animation-delay:.5s}
+.ph-grid .ph-item:nth-child(4) .ph-ico{animation-delay:.75s}
+.ph-grid .ph-item:nth-child(5) .ph-ico{animation-name:iconoLate;animation-duration:2.4s;animation-delay:1s}
+.ph-grid .ph-item:nth-child(6) .ph-ico{animation-name:iconoGiraSuave;animation-duration:2.9s;animation-delay:1.25s}
+@keyframes pasoPulsa{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(212,175,55,.45)}50%{transform:scale(1.1);box-shadow:0 0 0 9px rgba(212,175,55,0)}}
+.ph-stepnum{animation:pasoPulsa 2.4s ease-in-out infinite}
+.ph-grid .ph-item:nth-child(2) .ph-stepnum{animation-delay:.4s}
+.ph-grid .ph-item:nth-child(3) .ph-stepnum{animation-delay:.8s}
+.menu-item .mi-ico{animation:iconoFlota 3s ease-in-out infinite;will-change:transform}
+.menu-item:nth-child(odd) .mi-ico{animation-name:iconoLate;animation-duration:2.6s}
+@keyframes botonBrilla{0%,100%{box-shadow:0 6px 22px rgba(212,175,55,.25)}50%{box-shadow:0 6px 34px rgba(212,175,55,.65)}}
+.ph-btn.gold,.plat-btn.gold{animation:botonBrilla 2.8s ease-in-out infinite}
+@keyframes pestanaBrilla{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+.plat-tab.on{animation:pestanaBrilla 2.6s ease-in-out infinite}
+
+@media (prefers-reduced-motion: reduce){
+  #brandBar,.ph-logo,.ph-hero .ph-tag,.plat-head svg,.plat-head h2,.ph-footer b,
+  #bellBtn,#bellBadge,#menuBtn .lines,.ph-item .ph-ico,.ph-stepnum,
+  .menu-item .mi-ico,.ph-btn.gold,.plat-btn.gold,.plat-tab.on{animation:none !important}
+}
+</style>
+
 <div id="brandBar" aria-hidden="true">
   <svg viewBox="0 0 64 64" role="img" aria-label="Logo Sorpresas de Cumpleaños"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset="1" stop-color="#c21847"/></linearGradient></defs><path d="M32 56C14 42 8 31 8 21.5 8 13 14.5 7 22 7c4.6 0 8.4 2.4 10 6 1.6-3.6 5.4-6 10-6 7.5 0 14 6 14 14.5C56 31 50 42 32 56z" fill="url(#lg1)" stroke="#d4af37" stroke-width="2.5"/><rect x="20" y="34" width="24" height="9" rx="3" fill="#fff5f7"/><rect x="23" y="27" width="18" height="8" rx="3" fill="#f3d98b"/><rect x="30.6" y="17" width="2.8" height="8" rx="1.4" fill="#fff"/><circle cx="32" cy="14.5" r="3" fill="#ffd166"/></svg>
   <b>Sorpresas de Cumpleaños</b>
