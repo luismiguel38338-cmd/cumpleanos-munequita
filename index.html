@@ -633,7 +633,6 @@ html.mode-platform body.previewing #backToPlatform{display:block}
       <input id="homePass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
       <button class="ph-btn gold" type="button" data-home="register">👤 Crear tu cuenta gratis</button>
       <button class="ph-btn" type="button" data-home="login">Iniciar sesión</button>
-      <button class="ph-btn ghost" type="button" data-home="google">Continuar con Google</button>
       <div class="ph-lock"><span aria-hidden="true">🔒</span><span>Para <b>crear</b> una sorpresa necesitas tu cuenta. Para <b>recibir</b> una sorpresa que te enviaron, no: solo abre tu enlace.</span></div>
     </div>
     <div id="homeAuthIn" hidden>
@@ -644,6 +643,11 @@ html.mode-platform body.previewing #backToPlatform{display:block}
       <button class="ph-btn ghost" type="button" data-home="program">⏰ Programar un mensaje</button>
       <button class="ph-btn ghost" type="button" data-home="notifs">🔔 Mis notificaciones</button>
       <button class="ph-btn ghost" type="button" data-home="planes">💎 Planes y créditos</button>
+      <div id="homeVerifyBox" hidden>
+        <div class="ph-lock"><span aria-hidden="true">✉️</span><span><b>Verifica tu correo:</b> te enviamos un correo de verificación. Ábrelo y toca el enlace para poder crear, guardar, programar y pagar. Revisa también spam.</span></div>
+        <button class="ph-btn gold" type="button" data-home="verify-check">✓ Ya verifiqué, revisar</button>
+        <button class="ph-btn ghost" type="button" data-home="verify-resend">Reenviar correo de verificación</button>
+      </div>
     </div>
     <p class="ph-note" id="homeAuthNote"></p>
   </section>
@@ -652,7 +656,7 @@ html.mode-platform body.previewing #backToPlatform{display:block}
     <p class="ph-kicker">Así de fácil</p>
     <h2 class="script">Cómo funciona</h2>
     <div class="ph-grid">
-      <div class="ph-item"><span class="ph-stepnum">1</span><h3>Regístrate gratis</h3><p>Crea tu cuenta con tu correo o con Google en menos de un minuto. Sin cuenta no se puede crear, para que tus sorpresas queden guardadas en tu perfil.</p></div>
+      <div class="ph-item"><span class="ph-stepnum">1</span><h3>Regístrate gratis</h3><p>Crea tu cuenta con tu correo y contraseña en menos de un minuto y verifica tu correo con el enlace que te enviamos. Sin cuenta no se puede crear, para que tus sorpresas queden guardadas en tu perfil.</p></div>
       <div class="ph-item"><span class="ph-stepnum">2</span><h3>Crea tu sorpresa</h3><p>Escribe tu carta con plantillas, sube tus fotos, pon tu música o pega una URL de YouTube, y elige animaciones y tema de color. Todo se ve al momento.</p></div>
       <div class="ph-item"><span class="ph-stepnum">3</span><h3>Compártela o prográmala</h3><p>Envía el enlace por WhatsApp o programa un mensaje con fecha y hora: le aparecerá como notificación en esta página cuando llegue su día.</p></div>
     </div>
@@ -702,7 +706,7 @@ html.mode-platform body.previewing #backToPlatform{display:block}
     <p class="ph-kicker">Dudas frecuentes</p>
     <h2 class="script">Preguntas frecuentes</h2>
     <div class="ph-faq">
-      <details><summary>¿Necesito registrarme para crear una sorpresa?</summary><p>Sí. Si eres usuario nuevo, crea tu cuenta gratis con correo o Google. Así tus sorpresas quedan guardadas en tu perfil y puedes programar mensajes.</p></details>
+      <details><summary>¿Necesito registrarme para crear una sorpresa?</summary><p>Sí. Si eres usuario nuevo, crea tu cuenta gratis con tu correo y contraseña, y verifica tu correo con el enlace que te enviamos. Así tus sorpresas quedan guardadas en tu perfil y puedes programar mensajes.</p></details>
       <details><summary>¿La persona que recibe la sorpresa necesita cuenta?</summary><p>No. Ella solo abre el enlace que le envíes y disfruta la sorpresa completa, sin registrarse.</p></details>
       <details><summary>¿Puedo poner mi propia música?</summary><p>Sí: sube tu canción desde tu teléfono o pega una URL de YouTube y sonará dentro de la página.</p></details>
       <details><summary>¿Cómo funciona el mensaje programado?</summary><p>Eliges el correo de la persona, la fecha y la hora. Cuando llega ese momento y ella entra a la página con su cuenta, le aparece como notificación con tu mensaje y el enlace de tu sorpresa.</p></details>
@@ -1930,7 +1934,18 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
 
   function editorEl(){ return document.getElementById("editor"); }
   window.__SC_requireAuth=function(){
-    if(window.__SC_MODE==="private" || window.__SC_USER) return true;
+    if(window.__SC_MODE==="private") return true;
+    if(window.__SC_USER){
+      if(window.__SC_canUseAccount && !window.__SC_canUseAccount()){
+        if(window.__SC_openPlat) window.__SC_openPlat("cuenta");
+        var vn=document.getElementById("platVerifyNote");
+        if(vn){ vn.textContent="🔒 Primero verifica tu correo para crear tu sorpresa. Te enviamos un correo de verificación: ábrelo, toca el enlace y luego «Ya verifiqué, revisar»."; vn.className="plat-note err"; }
+        var vhn=document.getElementById("homeAuthNote");
+        if(vhn) vhn.textContent="🔒 Verifica tu correo primero: abre el correo que te enviamos y toca el enlace.";
+        return false;
+      }
+      return true;
+    }
     if(window.__SC_openPlat) window.__SC_openPlat("cuenta");
     var n=document.getElementById("platAuthNote");
     if(n){ n.textContent="🔒 Si eres usuario nuevo, regístrate gratis (o inicia sesión) para poder crear tu sorpresa."; n.className="plat-note err"; }
@@ -2409,6 +2424,15 @@ html.expired #intro,html.expired .hero,html.expired #cancion,html.expired #cuent
     <section class="plat-sec on" id="plat-cuenta">
       <h3>Iniciar sesión</h3>
       <div id="platUserBox"></div>
+      <div id="platVerifyBox" hidden>
+        <div class="plat-item" style="border-color:rgba(212,175,55,.55)">
+          <b>✉️ Verifica tu correo</b>
+          <p id="platVerifyText">Te enviamos un correo de verificación. Ábrelo y toca el enlace para activar tu cuenta. Revisa también la carpeta de spam o correo no deseado.</p>
+          <button class="plat-btn gold" id="platVerifyCheck" type="button">✓ Ya verifiqué, revisar</button>
+          <button class="plat-btn ghost" id="platVerifyResend" type="button">Reenviar correo de verificación</button>
+          <p class="plat-note" id="platVerifyNote"></p>
+        </div>
+      </div>
       <div id="platLoginForm">
         <label for="platEmail">Tu correo</label>
         <input id="platEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
@@ -2416,7 +2440,6 @@ html.expired #intro,html.expired .hero,html.expired #cancion,html.expired #cuent
         <input id="platPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
         <button class="plat-btn" id="platLogin" type="button">Iniciar sesión</button>
         <button class="plat-btn gold" id="platRegister" type="button">Crear mi cuenta</button>
-        <button class="plat-btn ghost" id="platGoogle" type="button">Continuar con Google</button>
       </div>
       <p class="plat-note" id="platAuthNote">Con tu cuenta puedes guardar tus sorpresas, programar mensajes y recibir notificaciones en esta página. Si eres usuario nuevo, regístrate gratis para poder crear tu sorpresa. Recibir una sorpresa no requiere cuenta.</p>
     </section>
@@ -2561,7 +2584,10 @@ function authErrorEs(e){
   if(c.indexOf("invalid-credential")>=0||c.indexOf("wrong-password")>=0||c.indexOf("user-not-found")>=0) return "Correo o contraseña incorrectos. Revisa e inténtalo otra vez.";
   if(c.indexOf("weak-password")>=0) return "La contraseña debe tener mínimo 6 caracteres.";
   if(c.indexOf("invalid-email")>=0) return "Escribe un correo válido.";
-  if(c.indexOf("popup")>=0) return "Google no pudo abrir la ventana de acceso. Inténtalo otra vez o entra con correo y contraseña.";
+  if(c.indexOf("too-many-requests")>=0) return "Demasiados intentos seguidos. Espera unos minutos e inténtalo otra vez.";
+  if(c.indexOf("user-disabled")>=0) return "Esta cuenta está desactivada. Escríbenos para ayudarte.";
+  if(c.indexOf("requires-recent-login")>=0) return "Por seguridad, cierra sesión, entra otra vez y repite la acción.";
+  if(c.indexOf("expired-action-code")>=0||c.indexOf("invalid-action-code")>=0) return "Ese enlace de verificación venció o ya se usó. Toca «Reenviar correo de verificación» para recibir uno nuevo.";
   if(c.indexOf("network")>=0) return "Sin conexión. Revisa tu internet e inténtalo otra vez.";
   return "No se pudo completar: "+((e&&e.message)||c||"error desconocido")+". Puedes seguir usando la página sin sesión.";
 }
@@ -2595,16 +2621,24 @@ function renderUser(){
   var box=$("platUserBox"), form=$("platLoginForm");
   if(currentUser){
     form.style.display="none";
+    var vb=$("platVerifyBox"); if(vb) vb.hidden=emailVerified();
     box.innerHTML='<div class="plat-user">'+(currentUser.photoURL?'<img src="'+esc(currentUser.photoURL)+'" alt="">':'<span style="font-size:1.8rem">🎂</span>')+
       '<div style="flex:1"><b>'+esc(currentUser.displayName||"Mi cuenta")+'</b><p style="margin:2px 0;color:var(--muted);font-size:.88rem">'+esc(currentUser.email||"")+'</p>'+
-      (isOwner()?'<span class="owner-badge">👑 Dueño · todo gratis</span>':'<span class="owner-badge">Plan '+esc(activePlan().nombre)+' · '+myPlan().creditos+' créditos</span>')+'</div></div>'+
+      (isOwner()?'<span class="owner-badge">👑 Dueño · todo gratis</span>':'<span class="owner-badge">Plan '+esc(activePlan().nombre)+' · '+myPlan().creditos+' créditos</span>')+
+      (emailVerified()?' <span class="owner-badge">✓ Correo verificado</span>':' <span class="owner-badge">✉️ Correo sin verificar</span>')+'</div></div>'+
       '<button class="plat-btn ghost" id="platLogout" type="button">Cerrar sesión</button>';
     $("platLogout").addEventListener("click",function(){auth.signOut();});
-    note("platAuthNote",isOwner()?"Sesión del dueño iniciada 👑 Todo gratis: proyectos sin vencimiento y todas las funciones desbloqueadas.":"Sesión iniciada. Ya puedes crear tu proyecto nuevo (gratis dura 6 horas), guardar sorpresas y programar mensajes.","ok");
+    note("platAuthNote",!emailVerified()
+      ?(isOwner()?"Sesión del dueño iniciada 👑 Todo gratis y sin bloqueos. Tu correo aún no está verificado: te enviamos el enlace, verifícalo cuando puedas con el botón de abajo."
+                 :"✉️ Te enviamos un correo de verificación. Ábrelo y toca el enlace; hasta verificarlo no puedes crear, guardar, programar ni pagar.")
+      :(isOwner()?"Sesión del dueño iniciada 👑 Todo gratis: proyectos sin vencimiento y todas las funciones desbloqueadas. ✓ Correo verificado."
+                 :"Sesión iniciada ✓ Correo verificado. Ya puedes crear tu proyecto nuevo (gratis dura 6 horas), guardar sorpresas y programar mensajes."),
+      emailVerified()||isOwner()?"ok":"err");
     renderPlans();
   }else{
     form.style.display="";
     box.innerHTML="";
+    var vb2=$("platVerifyBox"); if(vb2) vb2.hidden=true;
   }
 }
 if(firebaseOk){
@@ -2616,6 +2650,54 @@ if(firebaseOk){
 }else{
   note("platAuthNote","La conexión con Firebase no cargó. Puedes seguir usando la página sin sesión.","err");
 }
+function emailVerified(u){u=u||currentUser;return !!(u&&u.emailVerified);}
+function canUseAccount(){ /* dueño nunca bloqueado; los demás necesitan correo verificado */
+  return !!currentUser&&(isOwner()||emailVerified());
+}
+function needVerified(que){
+  if(!currentUser) return needAuth();
+  if(canUseAccount()) return false;
+  openPlat("cuenta");
+  note("platVerifyNote","🔒 Primero verifica tu correo para "+(que||"usar esta parte")+". Te enviamos un correo de verificación: ábrelo, toca el enlace y luego toca «Ya verifiqué, revisar».","err");
+  note("platAuthNote","🔒 Tu correo todavía no está verificado. Verifica tu correo para crear, guardar, programar y pagar.","err");
+  return true;
+}
+function sendVerification(user,avisar){
+  if(!user||!user.sendEmailVerification) return Promise.resolve(false);
+  return user.sendEmailVerification().then(function(){
+    if(avisar!==false){
+      note("platVerifyNote","✉️ Te enviamos un correo de verificación a "+(user.email||"tu correo")+". Ábrelo y toca el enlace; después toca «Ya verifiqué, revisar».","ok");
+      note("platAuthNote","✉️ Te enviamos un correo de verificación. Ábrelo y toca el enlace para activar tu cuenta.","ok");
+    }
+    return true;
+  }).catch(function(e){
+    note("platVerifyNote",authErrorEs(e),"err");
+    return false;
+  });
+}
+function refreshVerification(){
+  if(!currentUser){openPlat("cuenta");return;}
+  currentUser.reload().then(function(){
+    currentUser=auth.currentUser; window.__SC_USER=currentUser;
+    renderUser(); renderPlans();
+    try{document.dispatchEvent(new CustomEvent("sc-auth",{detail:currentUser}));}catch(e){}
+    if(emailVerified()){
+      note("platAuthNote","✓ Correo verificado. Ya tienes acceso completo: crear, guardar, programar y pagar 🎂","ok");
+      var hn=document.getElementById("homeAuthNote");
+      if(hn){hn.textContent="✓ Correo verificado. Ya puedes crear tu sorpresa 🎂";hn.className="ph-note ok";}
+    }else{
+      note("platVerifyNote","Todavía no aparece verificado. Abre el correo que te enviamos, toca el enlace de verificación y vuelve a tocar «Ya verifiqué, revisar». Si no te llegó, toca «Reenviar correo de verificación».","err");
+    }
+  }).catch(function(e){note("platVerifyNote",authErrorEs(e),"err");});
+}
+window.__SC_canUseAccount=canUseAccount;
+window.__SC_emailVerified=emailVerified;
+window.__SC_refreshVerification=refreshVerification;
+window.__SC_resendVerification=function(){
+  if(!currentUser){openPlat("cuenta");return;}
+  if(emailVerified()){note("platVerifyNote","✓ Tu correo ya está verificado.","ok");return;}
+  sendVerification(currentUser,true);
+};
 function needAuth(){
   if(!firebaseOk){note("platAuthNote","Firebase no cargó; sigue usando la página sin sesión.","err");return true;}
   if(!currentUser){openPlat("cuenta");note("platAuthNote","Primero inicia sesión o crea tu cuenta para usar esta parte.","err");return true;}
@@ -2629,14 +2711,16 @@ $("platLogin").addEventListener("click",function(){
 $("platRegister").addEventListener("click",function(){
   if(!firebaseOk)return;
   auth.createUserWithEmailAndPassword($("platEmail").value.trim(),$("platPass").value)
-    .then(function(){note("platAuthNote","¡Cuenta creada! Bienvenido a Sorpresas de Cumpleaños 🎂","ok");})
+    .then(function(cred){
+      currentUser=cred.user; window.__SC_USER=cred.user; renderUser();
+      note("platAuthNote","¡Cuenta creada! 🎂 Te enviamos un correo de verificación: ábrelo y toca el enlace para activar tu cuenta.","ok");
+      return sendVerification(cred.user,true);
+    })
     .catch(function(e){note("platAuthNote",authErrorEs(e),"err");});
 });
-$("platGoogle").addEventListener("click",function(){
-  if(!firebaseOk)return;
-  var p=new firebase.auth.GoogleAuthProvider();
-  auth.signInWithPopup(p).catch(function(e){note("platAuthNote",authErrorEs(e),"err");});
-});
+
+$("platVerifyCheck").addEventListener("click",refreshVerification);
+$("platVerifyResend").addEventListener("click",function(){window.__SC_resendVerification();});
 
 /* ---------- sorpresas ---------- */
 function editorVal(id){var el=$(id);return el?el.value:"";}
@@ -2662,6 +2746,7 @@ function copyText(txt,btn){
 }
 $("platSaveSurprise").addEventListener("click",function(){
   if(needAuth())return;
+  if(needVerified("guardar tu sorpresa"))return;
   var d=currentSurpriseData(), expira=computeExpiry(), enlace=surpriseLink(d,expira);
   var rec={uid:currentUser.uid,correo:currentUser.email||"",datos:d,enlace:enlace,
     plan:activePlan().key,expiraEn:expira?expira.toISOString():null,
@@ -2688,6 +2773,7 @@ function surpriseItem(r,local){
     '<button type="button" data-del-sorpresa="'+esc(r.id||"")+'" data-local="'+(local?"1":"")+'">Borrar</button></div></div>';
 }
 function renewSurprise(id){
+  if(needVerified("renovar tu sorpresa"))return;
   var item=surpriseCache[id]; if(!item) return;
   var ap=activePlan();
   if(ap.key==="gratis"&&!isOwner()){
@@ -2737,6 +2823,7 @@ $("msgUseMine").addEventListener("click",function(){
 });
 $("msgSave").addEventListener("click",function(){
   if(needAuth())return;
+  if(needVerified("programar mensajes"))return;
   var para=$("msgPara").value.trim().toLowerCase(), fecha=$("msgFecha").value,
       titulo=$("msgTitulo").value.trim(), texto=$("msgTexto").value.trim(), enlace=$("msgEnlace").value.trim();
   if(!para||para.indexOf("@")<0){note("msgNote","Escribe el correo de la persona que recibirá la sorpresa.","err");return;}
@@ -2875,6 +2962,7 @@ document.querySelectorAll("[data-pay-plan]").forEach(function(b){
       return;
     }
     if(!currentUser){openPlat("cuenta");note("platAuthNote","Crea tu cuenta o inicia sesión antes de pagar, para aplicar tu plan a tu cuenta.","err");return;}
+    if(needVerified("pagar y comprar créditos"))return;
     var url="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick"+
       "&business="+encodeURIComponent(PAYPAL_BUSINESS_EMAIL)+
       "&item_name="+encodeURIComponent("Sorpresas de Cumpleaños · Plan "+plan.nombre+" ("+plan.creditos+" créditos)")+
@@ -2887,6 +2975,7 @@ document.querySelectorAll("[data-pay-plan]").forEach(function(b){
 var redeemBtn=$("redeemBtn");
 if(redeemBtn) redeemBtn.addEventListener("click",function(){
   if(needAuth())return;
+  if(needVerified("registrar tu pago"))return;
   var plan=$("redeemPlan").value, tx=$("redeemTx").value.trim();
   if(!tx){note("redeemNote","Escribe el ID de transacción que te dio PayPal.","err");return;}
   var rec={plan:plan,tx:tx,correo:currentUser.email||"",uid:currentUser.uid,
@@ -2925,10 +3014,11 @@ function syncHome(){
   $("homeAuthIn").hidden=!u;
   if(u){
       $("homeWelcome").textContent="¡Hola, "+(u.displayName||u.email||"")+"! 🎂";
+      var hv=$("homeVerifyBox"); if(hv) hv.hidden=!!u.emailVerified;
       var pl=$("homePlanLine");
       if(pl) pl.innerHTML=(window.__SC_isOwner&&window.__SC_isOwner())
         ?"👑 <b>Dueño · todo gratis</b>: tus proyectos no vencen y todo está desbloqueado."
-        :"Tu sesión está iniciada. Plan <b>"+((window.__SC_activePlan&&window.__SC_activePlan().nombre)||"Gratis")+"</b>"+((window.__SC_activePlan&&window.__SC_activePlan().key==="gratis")?" · tu proyecto gratis dura 6 horas.":".");
+        :"Tu sesión está iniciada"+(u.emailVerified?" · <b>✓ Correo verificado</b>":" · <b>✉️ Correo sin verificar</b>")+". Plan <b>"+((window.__SC_activePlan&&window.__SC_activePlan().nombre)||"Gratis")+"</b>"+((window.__SC_activePlan&&window.__SC_activePlan().key==="gratis")?" · tu proyecto gratis dura 6 horas.":".");
     }
 }
 document.addEventListener("sc-auth",syncHome);
@@ -2939,7 +3029,14 @@ function copyCreds(){
   if(p)p.value=$("homePass").value;
 }
 function requireUser(){
-  if(window.__SC_USER) return true;
+  if(window.__SC_USER){
+    if(window.__SC_canUseAccount && !window.__SC_canUseAccount()){
+      noteHome("🔒 Verifica tu correo primero: te enviamos un correo de verificación, ábrelo y toca el enlace. Después toca «Ya verifiqué, revisar».");
+      var hvb=$("homeVerifyBox"); if(hvb){hvb.hidden=false; hvb.scrollIntoView({behavior:"smooth",block:"center"});}
+      return false;
+    }
+    return true;
+  }
   noteHome("🔒 Si eres usuario nuevo, regístrate gratis aquí mismo para poder crear tu sorpresa.");
   var card=$("homeAuth");
   if(card) card.scrollIntoView({behavior:"smooth",block:"center"});
@@ -2949,12 +3046,14 @@ function requireUser(){
 document.querySelectorAll("[data-home]").forEach(function(b){
   b.addEventListener("click",function(){
     var a=b.dataset.home;
+    if(a==="verify-check"){if(window.__SC_refreshVerification)window.__SC_refreshVerification();return;}
+    if(a==="verify-resend"){if(window.__SC_resendVerification)window.__SC_resendVerification();noteHome("✉️ Te reenviamos el correo de verificación. Ábrelo y toca el enlace.",true);return;}
     if(a==="how"){var h=$("como-funciona");if(h)h.scrollIntoView({behavior:"smooth"});return;}
     if(a==="planes"){if(window.__SC_openPlat)window.__SC_openPlat("planes");return;}
-    if(a==="register"||a==="login"||a==="google"){
+    if(a==="register"||a==="login"){
       if(window.__SC_USER){noteHome("Ya tienes tu sesión iniciada 🎂",true);return;}
       copyCreds();
-      var btn=$(a==="register"?"platRegister":a==="login"?"platLogin":"platGoogle");
+      var btn=$(a==="register"?"platRegister":"platLogin");
       if(btn) btn.click();
       if(window.__SC_openPlat) window.__SC_openPlat("cuenta");
       return;
