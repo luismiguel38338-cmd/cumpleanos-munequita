@@ -16,6 +16,16 @@
   window.__SC_MODE=mode;
   document.documentElement.className+=" mode-"+mode;
   if(mode==="private") document.title="Feliz Cumpleaños, Muñequita 🎂";
+  /* Vencimiento del enlace compartido (&exp=<timestamp ms>): control en el
+     navegador (cliente). Sin servidor no es una barrera imposible de saltar,
+     pero bloquea la vista normal de una sorpresa vencida. El enlace privado
+     del dueño nunca vence. */
+  var exp=parseInt(q.get("exp")||"0",10);
+  window.__SC_EXP=exp||0;
+  if(mode==="shared" && exp && Date.now()>exp){
+    window.__SC_EXPIRED=true;
+    document.documentElement.className+=" expired";
+  }
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -606,32 +616,34 @@ html.mode-platform body.previewing #backToPlatform{display:block}
     <h1 class="script">Crea una sorpresa<br>inolvidable 🎂</h1>
     <p>Prepara una página de cumpleaños con carta, fotos, tu música o una canción de YouTube, animaciones, velitas para soplar y un mensaje programado para esa persona especial.</p>
     <div class="ph-cta">
-      <button class="ph-btn" type="button" data-home="create">🎁 Crear mi sorpresa</button>
-      <button class="ph-btn gold" type="button" data-home="register">Registrarme gratis</button>
-      <button class="ph-btn ghost" type="button" data-home="how">Cómo funciona ↓</button>
+      <button class="ph-btn gold" type="button" data-home="register">👤 Crear tu cuenta</button>
+      <button class="ph-btn" type="button" data-home="login">Iniciar sesión</button>
+      <button class="ph-btn ghost" type="button" data-home="create">🎁 Crear mi proyecto nuevo</button>
     </div>
+    <p class="ph-sub" style="margin-top:14px">Para crear tu proyecto nuevo primero crea tu cuenta gratis o inicia sesión. Tu sorpresa gratis dura <b>6 horas</b>; con créditos puedes darle más tiempo y más cosas.</p>
   </div>
 
   <section class="ph-card" id="homeAuth" aria-label="Registro e inicio de sesión">
     <div id="homeAuthOut">
-      <h2>Primero, tu cuenta 👤</h2>
-      <p class="ph-sub">Si eres usuario nuevo, regístrate gratis. Con tu cuenta creas y guardas tus sorpresas, programas mensajes y recibes notificaciones.</p>
+      <h2>Crear tu cuenta o iniciar sesión 👤</h2>
+      <p class="ph-sub">Si eres usuario nuevo, crea tu cuenta gratis. Con tu cuenta creas tu proyecto nuevo, guardas tus sorpresas, programas mensajes y recibes notificaciones.</p>
       <label for="homeEmail">Tu correo</label>
       <input id="homeEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
       <label for="homePass">Tu contraseña</label>
       <input id="homePass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
-      <button class="ph-btn gold" type="button" data-home="register">Crear mi cuenta gratis</button>
-      <button class="ph-btn" type="button" data-home="login">Ya tengo cuenta · Iniciar sesión</button>
+      <button class="ph-btn gold" type="button" data-home="register">👤 Crear tu cuenta gratis</button>
+      <button class="ph-btn" type="button" data-home="login">Iniciar sesión</button>
       <button class="ph-btn ghost" type="button" data-home="google">Continuar con Google</button>
       <div class="ph-lock"><span aria-hidden="true">🔒</span><span>Para <b>crear</b> una sorpresa necesitas tu cuenta. Para <b>recibir</b> una sorpresa que te enviaron, no: solo abre tu enlace.</span></div>
     </div>
     <div id="homeAuthIn" hidden>
       <h2 id="homeWelcome">¡Hola! 🎂</h2>
-      <p class="ph-sub">Tu sesión está iniciada. Ya tienes acceso completo a la plataforma.</p>
+      <p class="ph-sub" id="homePlanLine">Tu sesión está iniciada. Ya puedes crear tu proyecto nuevo.</p>
       <button class="ph-btn" type="button" data-home="create">🎁 Crear mi sorpresa</button>
       <button class="ph-btn gold" type="button" data-home="mine">🎁 Mis sorpresas</button>
       <button class="ph-btn ghost" type="button" data-home="program">⏰ Programar un mensaje</button>
       <button class="ph-btn ghost" type="button" data-home="notifs">🔔 Mis notificaciones</button>
+      <button class="ph-btn ghost" type="button" data-home="planes">💎 Planes y créditos</button>
     </div>
     <p class="ph-note" id="homeAuthNote"></p>
   </section>
@@ -671,6 +683,21 @@ html.mode-platform body.previewing #backToPlatform{display:block}
     <div class="ph-cta"><button class="ph-btn" type="button" data-home="create">🎁 Empezar a crear la mía</button></div>
   </section>
 
+
+  <section class="ph-sec" id="planes">
+    <p class="ph-kicker">Tiempo y extras</p>
+    <h2 class="script">Planes y créditos</h2>
+    <p>Tu proyecto gratis dura <b>6 horas</b> desde que lo creas. Si quieres que dure más y tenga más cosas, compra créditos con PayPal y activa tu plan.</p>
+    <div class="ph-grid">
+      <div class="ph-item"><span class="ph-ico">🎁</span><h3>Gratis</h3><p><b>6 horas</b> de duración · carta, fotos, animaciones y enlace para compartir.</p><button class="ph-btn" type="button" data-home="register">Crear tu cuenta gratis</button></div>
+      <div class="ph-item"><span class="ph-ico">⭐</span><h3>24 horas · US$1.99</h3><p>10 créditos · tu sorpresa dura <b>24 horas</b>, más fotos y mensaje programado.</p><button class="ph-btn" type="button" data-pay-plan="dia">Pagar con PayPal</button></div>
+      <div class="ph-item"><span class="ph-ico">💎</span><h3>7 días · US$4.99</h3><p>40 créditos · dura <b>7 días</b>, música propia o de YouTube, más fotos y sin marca.</p><button class="ph-btn" type="button" data-pay-plan="semana">Pagar con PayPal</button></div>
+      <div class="ph-item"><span class="ph-ico">👑</span><h3>30 días · US$9.99</h3><p>120 créditos · dura <b>30 días</b>, todo desbloqueado: más fotos, música propia, sin marca y mensajes programados.</p><button class="ph-btn" type="button" data-pay-plan="mes">Pagar con PayPal</button></div>
+    </div>
+    <p class="ph-note" id="homePlanNote"></p>
+    <p class="ph-sub">Después de pagar, entra a tu cuenta → «Planes y créditos» y registra tu pago para activar tu plan. La activación se verifica antes de aplicar los créditos.</p>
+  </section>
+
   <section class="ph-sec">
     <p class="ph-kicker">Dudas frecuentes</p>
     <h2 class="script">Preguntas frecuentes</h2>
@@ -679,7 +706,7 @@ html.mode-platform body.previewing #backToPlatform{display:block}
       <details><summary>¿La persona que recibe la sorpresa necesita cuenta?</summary><p>No. Ella solo abre el enlace que le envíes y disfruta la sorpresa completa, sin registrarse.</p></details>
       <details><summary>¿Puedo poner mi propia música?</summary><p>Sí: sube tu canción desde tu teléfono o pega una URL de YouTube y sonará dentro de la página.</p></details>
       <details><summary>¿Cómo funciona el mensaje programado?</summary><p>Eliges el correo de la persona, la fecha y la hora. Cuando llega ese momento y ella entra a la página con su cuenta, le aparece como notificación con tu mensaje y el enlace de tu sorpresa.</p></details>
-      <details><summary>¿Cuesta algo?</summary><p>Crear tu cuenta y tu sorpresa es gratis.</p></details>
+      <details><summary>¿Cuesta algo? ¿Cuánto dura mi sorpresa?</summary><p>Crear tu cuenta es gratis y tu sorpresa gratis dura 6 horas. Si quieres más tiempo y más cosas, hay planes con créditos: 24 horas US$1.99, 7 días US$4.99 y 30 días US$9.99, pagando con PayPal.</p></details>
     </div>
   </section>
 
@@ -811,6 +838,11 @@ html.mode-platform body.previewing #backToPlatform{display:block}
   <button class="menu-item" type="button" data-plataforma="avisos">
     <span class="mi-ico">🔔</span>
     <span class="mi-txt"><b>Notificaciones</b><small>Los mensajes programados para ti</small></span>
+    <span class="mi-arrow">›</span>
+  </button>
+  <button class="menu-item" type="button" data-plataforma="planes">
+    <span class="mi-ico">💎</span>
+    <span class="mi-txt"><b>Planes y créditos</b><small>Gratis 6 horas · más tiempo con PayPal</small></span>
     <span class="mi-arrow">›</span>
   </button>
 
@@ -2311,6 +2343,14 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
 #bellBtn{position:fixed;top:14px;right:16px;z-index:131;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(22,10,16,.8);color:var(--ink);font-size:1.25rem;cursor:pointer;touch-action:manipulation}
 @media(max-width:560px){#brandBar{max-width:44vw;padding-right:10px}#brandBar b{font-size:.72rem}}
 #bellBadge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:999px;background:var(--rose-deep);color:#fff;font-size:.72rem;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px}
+html.expired #intro,html.expired .hero,html.expired #cancion,html.expired #cuenta,html.expired #galeria,html.expired #carta,html.expired #razones,html.expired #deseos,html.expired #pastel,html.expired #abrazo,html.expired #final,html.expired #guide,html.expired #musicBtn,html.expired #lightbox{display:none!important}
+#expiredOverlay{position:fixed;inset:0;z-index:150;background:rgba(5,2,4,.92);display:none;align-items:center;justify-content:center;padding:18px}
+#expiredOverlay.show{display:flex}
+.expired-card{max-width:480px;width:100%;text-align:center;background:linear-gradient(180deg,#22101a,#160a10);border:1px solid var(--line);border-radius:22px;padding:30px 22px}
+.expired-card h2{color:var(--gold-soft);margin:8px 0}
+.expired-card p{color:var(--muted);line-height:1.55}
+.owner-badge{display:inline-block;background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#3a2403;font-weight:700;border-radius:999px;padding:4px 12px;font-size:.82rem;margin-top:6px}
+.plan-price{font-size:1.25rem;color:var(--gold-soft);font-weight:700}
 #platOverlay{position:fixed;inset:0;z-index:140;background:rgba(5,2,4,.78);backdrop-filter:blur(4px);display:none;overflow-y:auto;padding:18px 12px 40px}
 #platOverlay.show{display:block}
 .plat-card{max-width:560px;margin:0 auto;background:linear-gradient(180deg,#22101a,#160a10);border:1px solid var(--line);border-radius:22px;padding:22px 18px 26px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -2363,6 +2403,7 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
       <button class="plat-tab" type="button" data-plat="sorpresas">🎁 Mis sorpresas</button>
       <button class="plat-tab" type="button" data-plat="programar">⏰ Programar</button>
       <button class="plat-tab" type="button" data-plat="avisos">🔔 Avisos</button>
+      <button class="plat-tab" type="button" data-plat="planes">💎 Planes</button>
     </div>
 
     <section class="plat-sec on" id="plat-cuenta">
@@ -2415,6 +2456,43 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
       <p class="plat-note" id="platNotifNote"></p>
       <div id="platNotifList"></div>
     </section>
+
+    <section class="plat-sec" id="plat-planes">
+      <h3>Planes y créditos</h3>
+      <p class="plat-note" id="platPlanStatus">Tu proyecto gratis dura <b>6 horas</b>. Con créditos dura más y desbloquea más cosas.</p>
+      <div class="plat-item"><b>🎁 Gratis</b><p>6 horas · carta, fotos, animaciones y enlace para compartir.</p></div>
+      <div class="plat-item"><b>⭐ 24 horas</b> <span class="plan-price">US$1.99</span><p>10 créditos · dura 24 horas, más fotos y mensaje programado.</p>
+        <div class="plat-row"><button type="button" data-pay-plan="dia">Pagar con PayPal</button></div></div>
+      <div class="plat-item"><b>💎 7 días</b> <span class="plan-price">US$4.99</span><p>40 créditos · dura 7 días, música propia o de YouTube, más fotos y sin marca.</p>
+        <div class="plat-row"><button type="button" data-pay-plan="semana">Pagar con PayPal</button></div></div>
+      <div class="plat-item"><b>👑 30 días</b> <span class="plan-price">US$9.99</span><p>120 créditos · dura 30 días, todo desbloqueado: más fotos, música propia, sin marca y mensajes programados.</p>
+        <div class="plat-row"><button type="button" data-pay-plan="mes">Pagar con PayPal</button></div></div>
+      <p class="plat-note" id="platPlanNote"></p>
+      <h3 style="margin-top:22px">Ya pagué · activar mi plan</h3>
+      <p class="plat-note">Después de pagar en PayPal, registra aquí tu pago con el ID de transacción. Queda como compra pendiente de verificación: los créditos se aplican cuando el pago se verifica (esta página no verifica PayPal automáticamente).</p>
+      <label for="redeemPlan">Plan que pagaste</label>
+      <select id="redeemPlan" style="width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font:inherit;padding:12px 14px">
+        <option value="dia">24 horas · US$1.99</option>
+        <option value="semana">7 días · US$4.99</option>
+        <option value="mes">30 días · US$9.99</option>
+      </select>
+      <label for="redeemTx">ID de transacción de PayPal</label>
+      <input id="redeemTx" type="text" placeholder="Ej.: 8AB12345CD678901E">
+      <button class="plat-btn gold" id="redeemBtn" type="button">Registrar mi pago</button>
+      <p class="plat-note" id="redeemNote"></p>
+      <div id="redeemList"></div>
+    </section>
+
+  </div>
+</div>
+
+<div id="expiredOverlay" role="dialog" aria-modal="true" aria-label="Sorpresa vencida">
+  <div class="expired-card">
+    <div style="font-size:3rem">⏰</div>
+    <h2>Esta sorpresa venció</h2>
+    <p>El tiempo de esta sorpresa gratis se acabó. Si es tuya, entra a tu cuenta y renuévala con créditos para que dure más. Si quieres hacer una para alguien especial, crea tu cuenta gratis y empieza la tuya.</p>
+    <button class="plat-btn gold" id="expiredRenew" type="button">💎 Renovar con créditos</button>
+    <button class="plat-btn" id="expiredCreate" type="button">🎁 Crear la mía gratis</button>
   </div>
 </div>
 
@@ -2425,6 +2503,18 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
 (function(){
 "use strict";
 var FIREBASE_CONFIG = {"apiKey": "AIzaSyD_A1ZXaiNhKu79lJkcFH1ajDMI3uFGzAc", "authDomain": "lm-produce-lanzamientos.firebaseapp.com", "projectId": "lm-produce-lanzamientos", "storageBucket": "lm-produce-lanzamientos.firebasestorage.app", "messagingSenderId": "1059735666775", "appId": "1:1059735666775:web:3ec0919ee39d6cf1a92312"};
+/* ===== PLANES, CRÉDITOS Y DUEÑO =====
+   PONER AQUÍ EL CORREO PAYPAL DEL DUEÑO: cuando esté confirmado, escríbelo
+   entre las comillas y los botones «Pagar con PayPal» cobrarán a esa cuenta.
+   Mientras esté vacío, el botón avisa «Pago en configuración» y no cobra. */
+var PAYPAL_BUSINESS_EMAIL = "";
+var OWNER_EMAILS = ["luismiguelmartinezcabrera0@gmail.com","luismiguel4953@gmail.com","luismiguel38338@gmail.com"];
+var PLANS = {
+  gratis:{nombre:"Gratis",horas:6,precio:0,creditos:0},
+  dia:{nombre:"24 horas",horas:24,precio:1.99,creditos:10},
+  semana:{nombre:"7 días",horas:24*7,precio:4.99,creditos:40},
+  mes:{nombre:"30 días",horas:24*30,precio:9.99,creditos:120}
+};
 var auth=null, db=null, currentUser=null, firebaseOk=false;
 try{
   firebase.initializeApp(FIREBASE_CONFIG);
@@ -2436,6 +2526,34 @@ function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"
 function note(id,txt,cls){var n=$(id); if(n){n.textContent=txt||""; n.className="plat-note"+(cls?" "+cls:"");}}
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function isOwner(u){
+  u=u||currentUser;
+  return !!(u&&u.email&&OWNER_EMAILS.indexOf(String(u.email).toLowerCase())>=0);
+}
+function planKey(){return "planUsuario_"+((currentUser&&currentUser.email)||"invitado").toLowerCase();}
+function myPlan(){
+  if(isOwner()) return {plan:"dueno",creditos:999999,expiraPlan:null};
+  return lsGet(planKey(),{plan:"gratis",creditos:0,expiraPlan:null});
+}
+function activePlan(){
+  if(isOwner()) return {key:"dueno",nombre:"Dueño · todo gratis",horas:0};
+  var p=myPlan();
+  if(p.plan&&PLANS[p.plan]&&p.expiraPlan&&new Date(p.expiraPlan).getTime()>Date.now())
+    return {key:p.plan,nombre:PLANS[p.plan].nombre,horas:PLANS[p.plan].horas};
+  return {key:"gratis",nombre:"Gratis",horas:PLANS.gratis.horas};
+}
+function computeExpiry(){
+  var ap=activePlan();
+  if(ap.key==="dueno") return null; /* dueño: sin vencimiento */
+  return new Date(Date.now()+ap.horas*3600*1000);
+}
+function fmtRestante(expiraEn){
+  if(!expiraEn) return "sin vencimiento 👑";
+  var ms=new Date(expiraEn).getTime()-Date.now();
+  if(ms<=0) return "vencida ⏰";
+  var h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000);
+  return "vence en "+(h>0?h+" h ":"")+m+" min ("+new Date(expiraEn).toLocaleString("es")+")";
+}
 function authErrorEs(e){
   var c=(e&&e.code)||"";
   if(c.indexOf("unauthorized-domain")>=0) return "Este dominio todavía no está autorizado en Firebase. Puedes seguir usando la página sin sesión mientras se autoriza.";
@@ -2451,7 +2569,7 @@ function authErrorEs(e){
 /* ---------- abrir / cerrar panel ---------- */
 var overlay=$("platOverlay");
 function openPlat(sec){
-  if(sec!=="cuenta" && !currentUser){
+  if(sec!=="cuenta" && sec!=="planes" && !currentUser){
     sec="cuenta";
     setTimeout(function(){note("platAuthNote","🔒 Si eres usuario nuevo, regístrate gratis (o inicia sesión) para usar esta parte.","err");},0);
   }
@@ -2461,6 +2579,7 @@ function openPlat(sec){
   if(sec==="sorpresas") loadSurprises();
   if(sec==="programar") loadMyMessages();
   if(sec==="avisos") checkNotifications(false);
+  if(sec==="planes") renderPlans();
 }
 $("platClose").addEventListener("click",function(){overlay.classList.remove("show");});
 overlay.addEventListener("click",function(e){if(e.target===overlay)overlay.classList.remove("show");});
@@ -2477,10 +2596,12 @@ function renderUser(){
   if(currentUser){
     form.style.display="none";
     box.innerHTML='<div class="plat-user">'+(currentUser.photoURL?'<img src="'+esc(currentUser.photoURL)+'" alt="">':'<span style="font-size:1.8rem">🎂</span>')+
-      '<div style="flex:1"><b>'+esc(currentUser.displayName||"Mi cuenta")+'</b><p style="margin:2px 0;color:var(--muted);font-size:.88rem">'+esc(currentUser.email||"")+'</p></div></div>'+
+      '<div style="flex:1"><b>'+esc(currentUser.displayName||"Mi cuenta")+'</b><p style="margin:2px 0;color:var(--muted);font-size:.88rem">'+esc(currentUser.email||"")+'</p>'+
+      (isOwner()?'<span class="owner-badge">👑 Dueño · todo gratis</span>':'<span class="owner-badge">Plan '+esc(activePlan().nombre)+' · '+myPlan().creditos+' créditos</span>')+'</div></div>'+
       '<button class="plat-btn ghost" id="platLogout" type="button">Cerrar sesión</button>';
     $("platLogout").addEventListener("click",function(){auth.signOut();});
-    note("platAuthNote","Sesión iniciada. Ya puedes guardar sorpresas, programar mensajes y recibir notificaciones.","ok");
+    note("platAuthNote",isOwner()?"Sesión del dueño iniciada 👑 Todo gratis: proyectos sin vencimiento y todas las funciones desbloqueadas.":"Sesión iniciada. Ya puedes crear tu proyecto nuevo (gratis dura 6 horas), guardar sorpresas y programar mensajes.","ok");
+    renderPlans();
   }else{
     form.style.display="";
     box.innerHTML="";
@@ -2524,12 +2645,14 @@ function currentSurpriseData(){
     frase:editorVal("edFrase"),intro:editorVal("edIntro"),carta:editorVal("edCarta"),
     youtube:editorVal("edYt"),animacion:editorVal("edAnim"),tema:editorVal("edTema")};
 }
-function surpriseLink(d){
+function surpriseLink(d,expiraEn){
   var q=new URLSearchParams();
   if(d.para)q.set("para",d.para); if(d.de)q.set("de",d.de);
   if(d.fecha)q.set("fecha",d.fecha); if(d.frase)q.set("frase",d.frase);
   if(d.tema)q.set("tema",d.tema); if(d.animacion)q.set("anim",d.animacion);
   if(d.youtube)q.set("yt",d.youtube);
+  /* &exp=<timestamp>: vencimiento comprobable al abrir el enlace (cliente) */
+  if(expiraEn) q.set("exp",String(new Date(expiraEn).getTime()));
   return location.origin+location.pathname+"?"+q.toString();
 }
 function copyText(txt,btn){
@@ -2539,27 +2662,53 @@ function copyText(txt,btn){
 }
 $("platSaveSurprise").addEventListener("click",function(){
   if(needAuth())return;
-  var d=currentSurpriseData(), enlace=surpriseLink(d);
+  var d=currentSurpriseData(), expira=computeExpiry(), enlace=surpriseLink(d,expira);
   var rec={uid:currentUser.uid,correo:currentUser.email||"",datos:d,enlace:enlace,
+    plan:activePlan().key,expiraEn:expira?expira.toISOString():null,
     creada:new Date().toISOString()};
   db.collection("sorpresas").add(rec).then(function(){
-    note("platSurpriseNote","✓ Sorpresa guardada en tu cuenta. Tu enlace: "+enlace,"ok"); loadSurprises();
+    note("platSurpriseNote","✓ Sorpresa guardada en tu cuenta ("+(expira?"vence el "+expira.toLocaleString("es"):"sin vencimiento 👑")+"). Tu enlace: "+enlace,"ok"); loadSurprises();
   }).catch(function(){
     var arr=lsGet("sorpresasLocales",[]); rec.id="local-"+Date.now(); arr.unshift(rec); lsSet("sorpresasLocales",arr);
     note("platSurpriseNote","Guardada en este teléfono (el servidor no aceptó el guardado todavía). Tu enlace: "+enlace,"err"); loadSurprises();
   });
 });
+var surpriseCache={};
 function surpriseItem(r,local){
   var d=r.datos||{};
+  if(r.id) surpriseCache[r.id]={rec:r,local:!!local};
+  var vencida=r.expiraEn&&new Date(r.expiraEn).getTime()<=Date.now();
   return '<div class="plat-item"><b>🎁 Para '+(esc(d.para)||"alguien especial")+'</b>'+
     '<p>De '+(esc(d.de)||"ti")+(r.creada?' · '+esc(new Date(r.creada).toLocaleString("es")):'')+(local?' · guardada en este teléfono':'')+'</p>'+
+    '<p>⏰ '+(r.expiraEn?esc(fmtRestante(r.expiraEn)):"Sin vencimiento 👑")+'</p>'+
     '<p>'+esc(r.enlace||"")+'</p><div class="plat-row">'+
     '<a href="'+esc(r.enlace||"#")+'" target="_blank" rel="noopener">Abrir</a>'+
     '<button type="button" data-copy="'+esc(r.enlace||"")+'">Copiar enlace</button>'+
+    (r.expiraEn?'<button type="button" data-renew="'+esc(r.id||"")+'">'+(vencida?"💎 Renovar":"⏰ Renovar")+'</button>':'')+
     '<button type="button" data-del-sorpresa="'+esc(r.id||"")+'" data-local="'+(local?"1":"")+'">Borrar</button></div></div>';
+}
+function renewSurprise(id){
+  var item=surpriseCache[id]; if(!item) return;
+  var ap=activePlan();
+  if(ap.key==="gratis"&&!isOwner()){
+    openPlat("planes");
+    note("platPlanNote","Tu plan gratis dura 6 horas. Para renovar y que dure más, compra créditos con PayPal y activa tu plan.","err");
+    return;
+  }
+  var expira=computeExpiry(), r=item.rec;
+  r.expiraEn=expira?expira.toISOString():null; r.plan=ap.key;
+  r.enlace=surpriseLink(r.datos||{},expira);
+  function done(){note("platSurpriseNote","✓ Renovada: "+(expira?"vence el "+expira.toLocaleString("es"):"sin vencimiento 👑")+". Nuevo enlace: "+r.enlace,"ok");loadSurprises();}
+  if(item.local){
+    lsSet("sorpresasLocales",lsGet("sorpresasLocales",[]).map(function(x){return x.id===id?r:x;})); done();
+  }else{
+    db.collection("sorpresas").doc(id).update({expiraEn:r.expiraEn,plan:r.plan,enlace:r.enlace})
+      .then(done).catch(function(){note("platSurpriseNote","No se pudo renovar en el servidor.","err");});
+  }
 }
 function bindSurpriseButtons(){
   document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){copyText(b.dataset.copy,b);};});
+  document.querySelectorAll("[data-renew]").forEach(function(b){b.onclick=function(){renewSurprise(b.dataset.renew);};});
   document.querySelectorAll("[data-del-sorpresa]").forEach(function(b){b.onclick=function(){
     if(b.dataset.local){lsSet("sorpresasLocales",lsGet("sorpresasLocales",[]).filter(function(r){return r.id!==b.dataset.delSorpresa;}));loadSurprises();}
     else db.collection("sorpresas").doc(b.dataset.delSorpresa).delete().then(loadSurprises).catch(function(){note("platSurpriseNote","No se pudo borrar en el servidor.","err");});
@@ -2583,7 +2732,7 @@ function loadSurprises(){
 
 /* ---------- mensajes programados ---------- */
 $("msgUseMine").addEventListener("click",function(){
-  $("msgEnlace").value=surpriseLink(currentSurpriseData());
+  $("msgEnlace").value=surpriseLink(currentSurpriseData(),computeExpiry());
   note("msgNote","Enlace de tu sorpresa actual puesto. Ahora completa correo, fecha y mensaje.","ok");
 });
 $("msgSave").addEventListener("click",function(){
@@ -2690,6 +2839,74 @@ $("platNotifBtn").addEventListener("click",function(){
 });
 setInterval(function(){checkNotifications(true);},60000);
 updateBadge();
+
+/* ---------- planes, créditos y PayPal ---------- */
+function renderPlans(){
+  var st=$("platPlanStatus"); if(!st) return;
+  if(isOwner()){
+    st.innerHTML="👑 <b>Dueño · todo gratis</b>: tus proyectos no vencen y tienes todas las funciones desbloqueadas, sin pagar.";
+  }else if(currentUser){
+    var ap=activePlan(), p=myPlan();
+    st.innerHTML="Tu plan: <b>"+esc(ap.nombre)+"</b> · "+(p.creditos||0)+" créditos"+
+      (ap.key==="gratis"?" · tu proyecto gratis dura <b>6 horas</b>.":" · activo hasta "+esc(new Date(p.expiraPlan).toLocaleString("es"))+".");
+  }else{
+    st.innerHTML="Tu proyecto gratis dura <b>6 horas</b>. Crea tu cuenta o inicia sesión para comprar créditos y activar tu plan.";
+  }
+  renderRedeems();
+}
+function renderRedeems(){
+  var list=$("redeemList"); if(!list) return;
+  var compras=lsGet("comprasPendientes",[]);
+  list.innerHTML=compras.length?compras.map(function(c){
+    return '<div class="plat-item"><b>🧾 '+esc(PLANS[c.plan]?PLANS[c.plan].nombre:c.plan)+'</b>'+
+      '<p>Transacción: '+esc(c.tx)+' · '+esc(new Date(c.fecha).toLocaleString("es"))+'</p>'+
+      '<p>Estado: <b>pendiente de verificación</b> — los créditos se aplican cuando el pago se verifique.</p></div>';
+  }).join(""):'<p class="plat-note">Todavía no has registrado pagos.</p>';
+}
+document.querySelectorAll("[data-pay-plan]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var key=b.dataset.payPlan, plan=PLANS[key]; if(!plan) return;
+    if(!PAYPAL_BUSINESS_EMAIL){
+      note("platPlanNote","Pago en configuración, vuelve pronto. Todavía no se está cobrando.","err");
+      note("homePlanNote","Pago en configuración, vuelve pronto. Todavía no se está cobrando.","err");
+      if(window.__SC_MODE==="platform"){
+        var hn=$("homePlanNote"); if(hn) hn.scrollIntoView({behavior:"smooth",block:"center"});
+      }else openPlat("planes");
+      return;
+    }
+    if(!currentUser){openPlat("cuenta");note("platAuthNote","Crea tu cuenta o inicia sesión antes de pagar, para aplicar tu plan a tu cuenta.","err");return;}
+    var url="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick"+
+      "&business="+encodeURIComponent(PAYPAL_BUSINESS_EMAIL)+
+      "&item_name="+encodeURIComponent("Sorpresas de Cumpleaños · Plan "+plan.nombre+" ("+plan.creditos+" créditos)")+
+      "&amount="+plan.precio.toFixed(2)+"&currency_code=USD"+
+      "&custom="+encodeURIComponent(currentUser.email||"");
+    window.open(url,"_blank","noopener");
+    note("platPlanNote","Se abrió PayPal. Cuando termines de pagar, vuelve aquí y registra tu pago en «Ya pagué» con el ID de transacción.","ok");
+  });
+});
+var redeemBtn=$("redeemBtn");
+if(redeemBtn) redeemBtn.addEventListener("click",function(){
+  if(needAuth())return;
+  var plan=$("redeemPlan").value, tx=$("redeemTx").value.trim();
+  if(!tx){note("redeemNote","Escribe el ID de transacción que te dio PayPal.","err");return;}
+  var rec={plan:plan,tx:tx,correo:currentUser.email||"",uid:currentUser.uid,
+    estado:"pendiente de verificación",fecha:new Date().toISOString()};
+  var arr=lsGet("comprasPendientes",[]); arr.unshift(rec); lsSet("comprasPendientes",arr);
+  if(firebaseOk&&db) db.collection("compras").add(rec).catch(function(){});
+  note("redeemNote","✓ Pago registrado como pendiente de verificación. Cuando se verifique tu pago de PayPal se aplicarán tus créditos y tu plan "+PLANS[plan].nombre+".","ok");
+  $("redeemTx").value=""; renderRedeems();
+});
+window.__SC_isOwner=isOwner; window.__SC_activePlan=activePlan; window.__SC_myPlan=myPlan;
+
+/* ---------- sorpresa vencida ---------- */
+if(window.__SC_EXPIRED){
+  var eo=$("expiredOverlay"); if(eo) eo.classList.add("show");
+  document.querySelectorAll("audio").forEach(function(a){try{a.pause();}catch(e){}});
+  var er=$("expiredRenew"), ec=$("expiredCreate");
+  if(er) er.addEventListener("click",function(){eo.classList.remove("show");openPlat("planes");});
+  if(ec) ec.addEventListener("click",function(){location.href=location.origin+location.pathname;});
+}
+renderPlans();
 })();
 </script>
 <!-- ===== /PLATAFORMA REAL ===== -->
@@ -2706,7 +2923,13 @@ function syncHome(){
   var u=window.__SC_USER;
   $("homeAuthOut").hidden=!!u;
   $("homeAuthIn").hidden=!u;
-  if(u) $("homeWelcome").textContent="¡Hola, "+(u.displayName||u.email||"")+"! 🎂";
+  if(u){
+      $("homeWelcome").textContent="¡Hola, "+(u.displayName||u.email||"")+"! 🎂";
+      var pl=$("homePlanLine");
+      if(pl) pl.innerHTML=(window.__SC_isOwner&&window.__SC_isOwner())
+        ?"👑 <b>Dueño · todo gratis</b>: tus proyectos no vencen y todo está desbloqueado."
+        :"Tu sesión está iniciada. Plan <b>"+((window.__SC_activePlan&&window.__SC_activePlan().nombre)||"Gratis")+"</b>"+((window.__SC_activePlan&&window.__SC_activePlan().key==="gratis")?" · tu proyecto gratis dura 6 horas.":".");
+    }
 }
 document.addEventListener("sc-auth",syncHome);
 setInterval(syncHome,1500); syncHome();
@@ -2727,6 +2950,7 @@ document.querySelectorAll("[data-home]").forEach(function(b){
   b.addEventListener("click",function(){
     var a=b.dataset.home;
     if(a==="how"){var h=$("como-funciona");if(h)h.scrollIntoView({behavior:"smooth"});return;}
+    if(a==="planes"){if(window.__SC_openPlat)window.__SC_openPlat("planes");return;}
     if(a==="register"||a==="login"||a==="google"){
       if(window.__SC_USER){noteHome("Ya tienes tu sesión iniciada 🎂",true);return;}
       copyCreds();
