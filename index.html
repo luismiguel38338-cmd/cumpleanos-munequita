@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2056C14%2042%208%2031%208%2021.5%208%2013%2014.5%207%2022%207c4.6%200%208.4%202.4%2010%206%201.6-3.6%205.4-6%2010-6%207.5%200%2014%206%2014%2014.5C56%2031%2050%2042%2032%2056z%22%20fill%3D%22%23c21847%22%20stroke%3D%22%23d4af37%22%20stroke-width%3D%222.5%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2234%22%20width%3D%2224%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23fff5f7%22/%3E%3Crect%20x%3D%2223%22%20y%3D%2227%22%20width%3D%2218%22%20height%3D%228%22%20rx%3D%223%22%20fill%3D%22%23f3d98b%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2214.5%22%20r%3D%223%22%20fill%3D%22%23ffd166%22/%3E%3C/svg%3E" />
-<title>Sorpresas de Cumpleaños 🎂 · Feliz Cumpleaños, Muñequita</title>
+<title>Sorpresas de Cumpleaños 🎂 · Crea tu sorpresa</title>
+<meta name="description" content="Crea una sorpresa de cumpleaños con carta, fotos, música, animaciones y mensaje programado para esa persona especial.">
+<script>
+/* Modos: plataforma (raíz pública), compartida (?para=&de=...) y privada del dueño */
+(function(){
+  var q=new URLSearchParams(window.location.search);
+  var shared=["para","de","fecha","frase","tema","anim","yt"].some(function(k){return q.get(k);});
+  var mode=(q.get("munequita")==="luis-miguel")?"private":(shared?"shared":"platform");
+  window.__SC_MODE=mode;
+  document.documentElement.className+=" mode-"+mode;
+  if(mode==="private") document.title="Feliz Cumpleaños, Muñequita 🎂";
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -513,8 +525,172 @@
   #ytBox.show{display:block}
   #ytBox iframe{width:100%;height:100%;border:0;display:block}
 </style>
+
+<style>
+/* ===== PLATAFORMA PÚBLICA (raíz): registro primero, sin el proyecto del dueño ===== */
+#platformHome{display:none;position:relative;z-index:2}
+html.mode-platform #platformHome{display:block}
+html.mode-platform body:not(.previewing){overflow-y:auto!important}
+html.mode-platform body:not(.previewing) #intro,
+html.mode-platform body:not(.previewing) .hero,
+html.mode-platform body:not(.previewing) #cancion,
+html.mode-platform body:not(.previewing) #cuenta,
+html.mode-platform body:not(.previewing) #galeria,
+html.mode-platform body:not(.previewing) #carta,
+html.mode-platform body:not(.previewing) #razones,
+html.mode-platform body:not(.previewing) #deseos,
+html.mode-platform body:not(.previewing) #pastel,
+html.mode-platform body:not(.previewing) #abrazo,
+html.mode-platform body:not(.previewing) #final,
+html.mode-platform body:not(.previewing) footer,
+html.mode-platform body:not(.previewing) #guide,
+html.mode-platform body:not(.previewing) #musicBtn,
+html.mode-platform body:not(.previewing) #lightbox{display:none!important}
+html.mode-platform body.previewing #platformHome{display:none}
+html.mode-platform .menu-item[data-goto],
+html.mode-platform .menu-item[data-action="song"],
+html.mode-platform .menu-item[data-action="whatsapp"],
+html.mode-platform .menu-group-surprise,
+html.mode-platform .menu-foot{display:none!important}
+html.mode-shared [data-template="munequita"],
+html.mode-platform [data-template="munequita"]{display:none!important}
+#backToPlatform{display:none;position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:129;min-height:52px;padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:rgba(22,10,16,.92);color:var(--gold-soft);font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+html.mode-platform body.previewing #backToPlatform{display:block}
+.ph-wrap{max-width:920px;margin:0 auto;padding:96px 18px 30px}
+.ph-hero{text-align:center;padding:26px 10px 8px}
+.ph-logo{width:92px;height:92px;margin:0 auto 10px;filter:drop-shadow(0 12px 28px rgba(194,24,71,.55))}
+.ph-hero h1{font-size:clamp(3rem,13vw,5.4rem);margin:6px 0 4px;line-height:1.05;color:#fff;text-shadow:0 4px 30px rgba(194,24,71,.6)}
+.ph-hero .ph-tag{letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);font-size:.78rem}
+.ph-hero p{max-width:620px;margin:16px auto 0;font-size:1.13rem;line-height:1.55;color:#ffe9ef}
+.ph-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.ph-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-size:1.02rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--rose),var(--rose-deep));box-shadow:0 12px 30px rgba(194,24,71,.4);touch-action:manipulation}
+.ph-btn.gold{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#3a2403}
+.ph-btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.ph-btn:active{transform:scale(.97)}
+.ph-card{background:linear-gradient(180deg,#22101a,#160a10);border:1px solid var(--line);border-radius:24px;padding:26px 20px;margin:30px auto 0;max-width:620px;box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:left}
+.ph-card h2{margin:0 0 6px;color:var(--gold-soft);font-size:1.45rem;text-align:center}
+.ph-card .ph-sub{color:var(--muted);text-align:center;margin:0 0 8px;line-height:1.5}
+.ph-card label{display:block;color:var(--muted);font-size:.9rem;margin:14px 0 5px}
+.ph-card input{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font:inherit;padding:12px 14px}
+.ph-card .ph-btn{width:100%;margin-top:14px}
+.ph-note{color:var(--muted);font-size:.9rem;line-height:1.55;text-align:center;margin:14px 0 0}
+.ph-note.ok{color:#b7f0c5}
+.ph-lock{display:flex;gap:10px;align-items:flex-start;background:rgba(212,175,55,.1);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px;color:#ffe9ef;line-height:1.5;font-size:.95rem}
+.ph-sec{margin-top:56px;text-align:center}
+.ph-sec .ph-kicker{letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-size:.72rem}
+.ph-sec h2{font-size:clamp(2.2rem,9vw,3.4rem);margin:8px 0 6px;color:#fff}
+.ph-sec>p{color:var(--muted);max-width:600px;margin:0 auto;line-height:1.55}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px;text-align:left}
+.ph-item{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:22px 18px}
+.ph-item .ph-ico{font-size:2rem}
+.ph-item h3{margin:10px 0 6px;color:var(--rose-soft);font-size:1.12rem}
+.ph-item p{margin:0;color:var(--muted);line-height:1.55;font-size:.96rem}
+.ph-item .ph-btn{width:100%;margin-top:16px;min-height:52px}
+.ph-stepnum{display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#3a2403;font-weight:800;font-size:1.15rem}
+.ph-faq{max-width:680px;margin:26px auto 0;text-align:left}
+.ph-faq details{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px;background:rgba(255,255,255,.03)}
+.ph-faq summary{cursor:pointer;font-weight:600;color:var(--gold-soft);min-height:32px}
+.ph-faq p{color:var(--muted);line-height:1.55;margin:10px 0 2px}
+.ph-footer{margin-top:64px;padding:28px 10px 44px;text-align:center;border-top:1px solid var(--line);color:var(--muted)}
+.ph-footer b{color:var(--gold-soft)}
+@media(max-width:560px){.ph-wrap{padding-top:84px}.ph-cta .ph-btn{width:100%}}
+</style>
 </head>
 <body class="intro-lock">
+<!-- ===== PLATAFORMA PÚBLICA: registro primero ===== -->
+<main id="platformHome">
+ <div class="ph-wrap">
+  <div class="ph-hero">
+    <svg class="ph-logo" viewBox="0 0 64 64" role="img" aria-label="Logo Sorpresas de Cumpleaños"><defs><linearGradient id="phlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset="1" stop-color="#c21847"/></linearGradient></defs><path d="M32 56C14 42 8 31 8 21.5 8 13 14.5 7 22 7c4.6 0 8.4 2.4 10 6 1.6-3.6 5.4-6 10-6 7.5 0 14 6 14 14.5C56 31 50 42 32 56z" fill="url(#phlg)" stroke="#d4af37" stroke-width="2.5"/><rect x="20" y="34" width="24" height="9" rx="3" fill="#fff5f7"/><rect x="23" y="27" width="18" height="8" rx="3" fill="#ffd9e4"/><rect x="30.6" y="18" width="2.8" height="9" rx="1.4" fill="#f3d98b"/><circle cx="32" cy="15.5" r="3" fill="#ffb703"/></svg>
+    <p class="ph-tag">Sorpresas de Cumpleaños</p>
+    <h1 class="script">Crea una sorpresa<br>inolvidable 🎂</h1>
+    <p>Prepara una página de cumpleaños con carta, fotos, tu música o una canción de YouTube, animaciones, velitas para soplar y un mensaje programado para esa persona especial.</p>
+    <div class="ph-cta">
+      <button class="ph-btn" type="button" data-home="create">🎁 Crear mi sorpresa</button>
+      <button class="ph-btn gold" type="button" data-home="register">Registrarme gratis</button>
+      <button class="ph-btn ghost" type="button" data-home="how">Cómo funciona ↓</button>
+    </div>
+  </div>
+
+  <section class="ph-card" id="homeAuth" aria-label="Registro e inicio de sesión">
+    <div id="homeAuthOut">
+      <h2>Primero, tu cuenta 👤</h2>
+      <p class="ph-sub">Si eres usuario nuevo, regístrate gratis. Con tu cuenta creas y guardas tus sorpresas, programas mensajes y recibes notificaciones.</p>
+      <label for="homeEmail">Tu correo</label>
+      <input id="homeEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+      <label for="homePass">Tu contraseña</label>
+      <input id="homePass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres">
+      <button class="ph-btn gold" type="button" data-home="register">Crear mi cuenta gratis</button>
+      <button class="ph-btn" type="button" data-home="login">Ya tengo cuenta · Iniciar sesión</button>
+      <button class="ph-btn ghost" type="button" data-home="google">Continuar con Google</button>
+      <div class="ph-lock"><span aria-hidden="true">🔒</span><span>Para <b>crear</b> una sorpresa necesitas tu cuenta. Para <b>recibir</b> una sorpresa que te enviaron, no: solo abre tu enlace.</span></div>
+    </div>
+    <div id="homeAuthIn" hidden>
+      <h2 id="homeWelcome">¡Hola! 🎂</h2>
+      <p class="ph-sub">Tu sesión está iniciada. Ya tienes acceso completo a la plataforma.</p>
+      <button class="ph-btn" type="button" data-home="create">🎁 Crear mi sorpresa</button>
+      <button class="ph-btn gold" type="button" data-home="mine">🎁 Mis sorpresas</button>
+      <button class="ph-btn ghost" type="button" data-home="program">⏰ Programar un mensaje</button>
+      <button class="ph-btn ghost" type="button" data-home="notifs">🔔 Mis notificaciones</button>
+    </div>
+    <p class="ph-note" id="homeAuthNote"></p>
+  </section>
+
+  <section class="ph-sec" id="como-funciona">
+    <p class="ph-kicker">Así de fácil</p>
+    <h2 class="script">Cómo funciona</h2>
+    <div class="ph-grid">
+      <div class="ph-item"><span class="ph-stepnum">1</span><h3>Regístrate gratis</h3><p>Crea tu cuenta con tu correo o con Google en menos de un minuto. Sin cuenta no se puede crear, para que tus sorpresas queden guardadas en tu perfil.</p></div>
+      <div class="ph-item"><span class="ph-stepnum">2</span><h3>Crea tu sorpresa</h3><p>Escribe tu carta con plantillas, sube tus fotos, pon tu música o pega una URL de YouTube, y elige animaciones y tema de color. Todo se ve al momento.</p></div>
+      <div class="ph-item"><span class="ph-stepnum">3</span><h3>Compártela o prográmala</h3><p>Envía el enlace por WhatsApp o programa un mensaje con fecha y hora: le aparecerá como notificación en esta página cuando llegue su día.</p></div>
+    </div>
+  </section>
+
+  <section class="ph-sec">
+    <p class="ph-kicker">Plantillas para empezar</p>
+    <h2 class="script">Elige un estilo</h2>
+    <p>Ejemplos genéricos listos para personalizar con tus nombres, tu carta y tus fotos.</p>
+    <div class="ph-grid">
+      <div class="ph-item"><span class="ph-ico">💌</span><h3>A la distancia</h3><p>Para cuando no puedes abrazarla en su día: carta emotiva, corazones flotando y abrazo a la distancia.</p><button class="ph-btn" type="button" data-home-template="distancia">Usar esta plantilla</button></div>
+      <div class="ph-item"><span class="ph-ico">🎉</span><h3>Cumpleaños alegre</h3><p>Fiesta total: confeti, globos, velitas para soplar y una carta llena de alegría para celebrar en grande.</p><button class="ph-btn" type="button" data-home-template="alegre">Usar esta plantilla</button></div>
+      <div class="ph-item"><span class="ph-ico">♥</span><h3>Cortita y dulce</h3><p>Directa al corazón: frase bonita, carta breve y estrellas de deseos para un detalle rápido y hermoso.</p><button class="ph-btn" type="button" data-home-template="cortita">Usar esta plantilla</button></div>
+    </div>
+  </section>
+
+  <section class="ph-sec">
+    <p class="ph-kicker">Todo incluido</p>
+    <h2 class="script">Lo que puedes hacer</h2>
+    <div class="ph-grid">
+      <div class="ph-item"><span class="ph-ico">✉️</span><h3>Carta personalizada</h3><p>Sobre que se abre, plantillas de carta y tu mensaje de bienvenida con los nombres que tú elijas.</p></div>
+      <div class="ph-item"><span class="ph-ico">🎵</span><h3>Tu música o YouTube</h3><p>Sube tu canción desde tu teléfono o pega la URL de YouTube y sonará dentro de la sorpresa.</p></div>
+      <div class="ph-item"><span class="ph-ico">📸</span><h3>Tus fotos</h3><p>Portada y galería con tus recuerdos, para verlos en grande con un toque.</p></div>
+      <div class="ph-item"><span class="ph-ico">✨</span><h3>Animaciones y temas</h3><p>Corazones, confeti, globos o estrellas doradas, con temas rosa, violeta, turquesa o atardecer.</p></div>
+      <div class="ph-item"><span class="ph-ico">⏰</span><h3>Mensaje programado</h3><p>Deja la sorpresa lista hoy y prográmala para la fecha y hora exacta de su cumpleaños.</p></div>
+      <div class="ph-item"><span class="ph-ico">🔔</span><h3>Notificaciones</h3><p>Cuando un mensaje programado para ti llega a su fecha, te aparece en la campana de la página.</p></div>
+    </div>
+    <div class="ph-cta"><button class="ph-btn" type="button" data-home="create">🎁 Empezar a crear la mía</button></div>
+  </section>
+
+  <section class="ph-sec">
+    <p class="ph-kicker">Dudas frecuentes</p>
+    <h2 class="script">Preguntas frecuentes</h2>
+    <div class="ph-faq">
+      <details><summary>¿Necesito registrarme para crear una sorpresa?</summary><p>Sí. Si eres usuario nuevo, crea tu cuenta gratis con correo o Google. Así tus sorpresas quedan guardadas en tu perfil y puedes programar mensajes.</p></details>
+      <details><summary>¿La persona que recibe la sorpresa necesita cuenta?</summary><p>No. Ella solo abre el enlace que le envíes y disfruta la sorpresa completa, sin registrarse.</p></details>
+      <details><summary>¿Puedo poner mi propia música?</summary><p>Sí: sube tu canción desde tu teléfono o pega una URL de YouTube y sonará dentro de la página.</p></details>
+      <details><summary>¿Cómo funciona el mensaje programado?</summary><p>Eliges el correo de la persona, la fecha y la hora. Cuando llega ese momento y ella entra a la página con su cuenta, le aparece como notificación con tu mensaje y el enlace de tu sorpresa.</p></details>
+      <details><summary>¿Cuesta algo?</summary><p>Crear tu cuenta y tu sorpresa es gratis.</p></details>
+    </div>
+  </section>
+
+  <footer class="ph-footer">
+    <p><b>Sorpresas de Cumpleaños</b> 🎂</p>
+    <p>Hecho con amor para celebrar a las personas que más quieres, estén cerca o lejos.</p>
+  </footer>
+ </div>
+</main>
+<button id="backToPlatform" type="button">← Volver a la plataforma</button>
+
 
 <canvas id="fx"></canvas>
 <div id="hearts" aria-hidden="true"></div>
@@ -584,7 +760,7 @@
     <span class="mi-arrow">›</span>
   </button>
 
-  <p class="menu-group">La sorpresa</p>
+  <p class="menu-group menu-group-surprise">La sorpresa</p>
   <button class="menu-item" type="button" data-goto="cancion">
     <span class="mi-ico">♪</span><span class="mi-txt"><b>La canción para ti</b></span><span class="mi-arrow">›</span>
   </button>
@@ -1245,6 +1421,8 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
     if(edT) edT.textContent=isMusicPlaying()?"⏸ Pausar la música":"▶ Probar la música";
   }
   function setMusic(on){
+    if(on && window.__SC_MODE==="platform" && !document.body.classList.contains("previewing")
+       && !(editorEl() && editorEl().classList.contains("show"))) return;
     if(on){
       userPausedMusic=false;
       if(musicSource==="youtube" && ytId){
@@ -1514,7 +1692,7 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
     "Que todos tus sueños se hagan realidad, uno a uno, como te lo mereces. ✨",
     "Que la distancia entre nosotros se haga cada día más cortita, hasta desaparecer. ♥",
     "Que tu sonrisa nunca se apague y que la vida te devuelva todo el amor que das. 💖",
-    "Que este año nos regale por fin ese abrazo que hoy te mando desde lejos. Te amo, Muñequita. 🎂"
+    "Que este año nos regale por fin ese abrazo que hoy te mando desde lejos. Te amo. 🎂"
   ];
   var starBtns=[].slice.call(document.querySelectorAll("#stars .star")),
       wishText=document.getElementById("wishText"),
@@ -1671,6 +1849,26 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
   var meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto",
              "septiembre","octubre","noviembre","diciembre"];
   var savedPhotos=[], savedMusic=null;
+  if(window.__SC_MODE!=="private"){
+    /* la plataforma y los enlaces compartidos empiezan genéricos:
+       el proyecto personal del dueño no se presenta a otros usuarios */
+    {
+      edPara.value=""; edDe.value=""; edFecha.value="";
+      edFrase.value="Hoy celebramos tu vida, porque eres una persona muy especial. ¡Feliz cumpleaños!";
+      edIntro.value="Te preparé esta sorpresa con todo mi corazón.\n\nHoy es tu cumpleaños y quiero que lo vivas sintiéndote muy querida.";
+      edCarta.value="hoy es tu día y quiero celebrarte como te mereces.\n\nGracias por existir y por hacer mis días más bonitos. Que este nuevo año te traiga salud, alegría y todo lo bueno que mereces.\n\n¡Feliz cumpleaños! Te quiero muchísimo.";
+      currentPara="Mi amor"; currentDe="Alguien que te quiere"; fechaTexto="tu gran día";
+    }
+    var mf=document.querySelector("#menuDrawer .menu-foot");
+    if(mf) mf.textContent="Sorpresas de Cumpleaños 🎂";
+    var songItem=document.querySelector('[data-action="song"] .mi-txt b');
+    if(songItem) songItem.textContent="La canción de tu sorpresa";
+    var songRadio=document.querySelector('input[name="edMusica"][value="cancion"]');
+    if(songRadio && songRadio.parentNode) songRadio.parentNode.lastChild.textContent=" ♪ Canción incluida";
+    var musicSub=document.querySelector("#ed-sec-musica .ed-sub");
+    if(musicSub) musicSub.textContent="Elige cómo suena tu sorpresa: la canción incluida, tu propia música subida, una URL de YouTube o la melodía de piano.";
+    if(window.__SC_MODE==="platform") musicSource="melodia";
+  }
   function readFileText(file){
     if(typeof file.text==="function") return file.text();
     return new Promise(function(resolve,reject){
@@ -1698,7 +1896,18 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
     document.querySelector(".final-photo img").src=urls[urls.length-1];
   }
 
+  function editorEl(){ return document.getElementById("editor"); }
+  window.__SC_requireAuth=function(){
+    if(window.__SC_MODE==="private" || window.__SC_USER) return true;
+    if(window.__SC_openPlat) window.__SC_openPlat("cuenta");
+    var n=document.getElementById("platAuthNote");
+    if(n){ n.textContent="🔒 Si eres usuario nuevo, regístrate gratis (o inicia sesión) para poder crear tu sorpresa."; n.className="plat-note err"; }
+    var hn=document.getElementById("homeAuthNote");
+    if(hn) hn.textContent="🔒 Primero regístrate o inicia sesión para crear tu sorpresa.";
+    return false;
+  };
   function openEditor(){
+    if(!window.__SC_requireAuth()) return;
     editor.classList.add("show");
     document.body.classList.add("editor-open");
   }
@@ -1725,6 +1934,7 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
       }
     });
   }
+  window.__SC_openEditorSection=openEditorSection;
   document.getElementById("editorClose").addEventListener("click",closeEditor);
   editor.addEventListener("click",function(e){ if(e.target===editor) closeEditor(); });
 
@@ -1806,8 +2016,8 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
   }
 
   function applyTexts(){
-    currentPara=edPara.value.trim()||"Muñequita";
-    currentDe=edDe.value.trim()||"Luis Miguel";
+    currentPara=edPara.value.trim()||(window.__SC_MODE==="private"?"Muñequita":"Mi amor");
+    currentDe=edDe.value.trim()||(window.__SC_MODE==="private"?"Luis Miguel":"Alguien que te quiere");
     document.title="Feliz Cumpleaños, "+currentPara+" 🎂";
     var introTitle=document.getElementById("introTitle");
     if(introTitle) introTitle.textContent="Perdóname por este mensaje, "+currentPara;
@@ -1857,18 +2067,18 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
       carta:"hoy la distancia no me deja abrazarte, pero ni un solo kilómetro puede con lo que siento por ti.\n\n"+
         "Cierra los ojos un momento: ese abrazo que sientes es el mío, volando hasta ti en tu cumpleaños.\n\n"+
         "Haría lo que sea por verte feliz, hoy y todos los días.\n\n"+
-        "Que este nuevo año nos acerque cada día más, hasta que la distancia desaparezca. Te amo, Muñequita.",
+        "Que este nuevo año nos acerque cada día más, hasta que la distancia desaparezca. Te amo.",
       nota:"✓ Plantilla «A la distancia» aplicada. Cambia lo que quieras y hazla tuya."},
     alegre:{
       frase:"¡Hoy se celebra en grande, porque cumple años mi persona favorita!",
-      carta:"¡feliz cumpleaños, Muñequita! Hoy es tu día y quiero que lo vivas riendo, bailando y sintiéndote la más amada del mundo.\n\n"+
+      carta:"¡Feliz cumpleaños! Hoy es tu día y quiero que lo vivas riendo, bailando y sintiéndote la más amada del mundo.\n\n"+
         "Que nunca te falten motivos para sonreír, ni pastel, ni abrazos… los míos te llegan desde lejos, pero con todo mi corazón.\n\n"+
         "Haría lo que sea por verte feliz, y hoy más que nunca.\n\n"+
         "A celebrar tu vida, mi amor, hoy, mañana y siempre. ¡Te amo!",
       nota:"✓ Plantilla «Cumpleaños alegre» aplicada. Cambia lo que quieras y hazla tuya."},
     cortita:{
       frase:"Feliz cumpleaños, mi amor. Eres lo más bonito de mi vida.",
-      carta:"feliz cumpleaños, Muñequita.\n\n"+
+      carta:"Feliz cumpleaños.\n\n"+
         "Tal vez no sea perfecto, pero lo que siento por ti es real.\n\n"+
         "Haría lo que sea por verte feliz. Te amo hoy, mañana y siempre.",
       nota:"✓ Plantilla «Cortita y dulce» aplicada. Cambia lo que quieras y hazla tuya."}
@@ -2058,6 +2268,12 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
 
   document.getElementById("edView").addEventListener("click",function(){
     closeEditor();
+    if(window.__SC_MODE==="platform"){
+      document.body.classList.add("previewing");
+      document.body.classList.remove("intro-lock");
+      var introEl=document.getElementById("intro");
+      if(introEl) introEl.style.display="none";
+    }
     try{ window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}); }catch(err){ window.scrollTo(0,0); }
     celebrateFx();
     setMusic(true);
@@ -2161,7 +2377,7 @@ El día en que llegaste a mi vida algo en mí cambió. No quise decirte cuánto 
         <button class="plat-btn gold" id="platRegister" type="button">Crear mi cuenta</button>
         <button class="plat-btn ghost" id="platGoogle" type="button">Continuar con Google</button>
       </div>
-      <p class="plat-note" id="platAuthNote">Con tu cuenta puedes guardar tus sorpresas, programar mensajes y recibir notificaciones en esta página. Sin cuenta, la sorpresa de Muñequita sigue funcionando igual.</p>
+      <p class="plat-note" id="platAuthNote">Con tu cuenta puedes guardar tus sorpresas, programar mensajes y recibir notificaciones en esta página. Si eres usuario nuevo, regístrate gratis para poder crear tu sorpresa. Recibir una sorpresa no requiere cuenta.</p>
     </section>
 
     <section class="plat-sec" id="plat-sorpresas">
@@ -2235,6 +2451,10 @@ function authErrorEs(e){
 /* ---------- abrir / cerrar panel ---------- */
 var overlay=$("platOverlay");
 function openPlat(sec){
+  if(sec!=="cuenta" && !currentUser){
+    sec="cuenta";
+    setTimeout(function(){note("platAuthNote","🔒 Si eres usuario nuevo, regístrate gratis (o inicia sesión) para usar esta parte.","err");},0);
+  }
   overlay.classList.add("show");
   document.querySelectorAll(".plat-tab").forEach(function(t){t.classList.toggle("on",t.dataset.plat===sec);});
   document.querySelectorAll(".plat-sec").forEach(function(s){s.classList.toggle("on",s.id==="plat-"+sec);});
@@ -2249,6 +2469,7 @@ document.querySelectorAll("[data-plataforma]").forEach(function(b){
   b.addEventListener("click",function(){openPlat(b.dataset.plataforma);});
 });
 $("bellBtn").addEventListener("click",function(){openPlat("avisos");});
+window.__SC_openPlat=openPlat;
 
 /* ---------- sesión ---------- */
 function renderUser(){
@@ -2267,7 +2488,8 @@ function renderUser(){
 }
 if(firebaseOk){
   auth.onAuthStateChanged(function(u){
-    currentUser=u; renderUser();
+    currentUser=u; window.__SC_USER=u; renderUser();
+    try{document.dispatchEvent(new CustomEvent("sc-auth",{detail:u}));}catch(e){}
     updateBadge(); checkNotifications(false);
   });
 }else{
@@ -2472,5 +2694,70 @@ updateBadge();
 </script>
 <!-- ===== /PLATAFORMA REAL ===== -->
 
+
+<script>
+/* ===== Portada de la plataforma: registro primero ===== */
+(function(){
+"use strict";
+if(window.__SC_MODE!=="platform") return;
+function $(id){return document.getElementById(id);}
+function noteHome(t,ok){var n=$("homeAuthNote");if(n){n.textContent=t||"";n.className="ph-note"+(ok?" ok":"");}}
+function syncHome(){
+  var u=window.__SC_USER;
+  $("homeAuthOut").hidden=!!u;
+  $("homeAuthIn").hidden=!u;
+  if(u) $("homeWelcome").textContent="¡Hola, "+(u.displayName||u.email||"")+"! 🎂";
+}
+document.addEventListener("sc-auth",syncHome);
+setInterval(syncHome,1500); syncHome();
+function copyCreds(){
+  var e=$("platEmail"),p=$("platPass");
+  if(e)e.value=$("homeEmail").value.trim();
+  if(p)p.value=$("homePass").value;
+}
+function requireUser(){
+  if(window.__SC_USER) return true;
+  noteHome("🔒 Si eres usuario nuevo, regístrate gratis aquí mismo para poder crear tu sorpresa.");
+  var card=$("homeAuth");
+  if(card) card.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){var e=$("homeEmail");if(e)e.focus({preventScroll:true});},450);
+  return false;
+}
+document.querySelectorAll("[data-home]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var a=b.dataset.home;
+    if(a==="how"){var h=$("como-funciona");if(h)h.scrollIntoView({behavior:"smooth"});return;}
+    if(a==="register"||a==="login"||a==="google"){
+      if(window.__SC_USER){noteHome("Ya tienes tu sesión iniciada 🎂",true);return;}
+      copyCreds();
+      var btn=$(a==="register"?"platRegister":a==="login"?"platLogin":"platGoogle");
+      if(btn) btn.click();
+      if(window.__SC_openPlat) window.__SC_openPlat("cuenta");
+      return;
+    }
+    if(!requireUser()) return;
+    if(a==="create"&&window.__SC_openEditorSection) window.__SC_openEditorSection("ed-sec-nombres","edPara");
+    else if(a==="mine"&&window.__SC_openPlat) window.__SC_openPlat("sorpresas");
+    else if(a==="program"&&window.__SC_openPlat) window.__SC_openPlat("programar");
+    else if(a==="notifs"&&window.__SC_openPlat) window.__SC_openPlat("avisos");
+  });
+});
+document.querySelectorAll("[data-home-template]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(!requireUser()) return;
+    if(window.__SC_openEditorSection) window.__SC_openEditorSection("ed-sec-carta");
+    var t=document.querySelector('[data-template="'+b.dataset.homeTemplate+'"]');
+    if(t) setTimeout(function(){t.click();},350);
+  });
+});
+var back=$("backToPlatform");
+if(back) back.addEventListener("click",function(){
+  document.body.classList.remove("previewing");
+  var mb=$("musicBtn");
+  if(mb && mb.textContent.indexOf("Sonando")>=0) mb.click();
+  window.scrollTo(0,0);
+});
+})();
+</script>
 </body>
 </html>
